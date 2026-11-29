@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="lock" android:enabled="true" android:icon="@drawable/ic_shortcut"
+        android:shortcutShortLabel="@string/lock_label" android:shortcutLongLabel="@string/lock_label">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.jefz.lock" android:targetClass="com.jefz.lock.LockActivity"/>
+    </shortcut>
+</shortcuts>

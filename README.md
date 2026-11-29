@@ -6,6 +6,10 @@ Update cukup dipasang di atas versi lama, tanpa uninstall (kecuali dari versi se
 
 ## Riwayat versi
 
+### 2.3
+- Ikon aplikasi (gembok dengan pola 3x3).
+- Pintasan "Kunci JefzLock" kini muncul di menu Pintasan (Shortcuts) Nova Launcher lewat CREATE_SHORTCUT, juga sebagai pintasan tekan-lama pada ikon JefzLock. Memilih ini langsung mengunci, tanpa membuka app.
+
 ### 2.2
 - Perbaikan build GitHub: langkah `setup-android` dihapus (error "Failed to find package 'tools'"), SDK bawaan runner dipakai.
 - Tanda tangan APK sekarang tetap (`jefz.keystore`) dan versionCode naik otomatis, jadi update bisa dipasang tanpa uninstall.

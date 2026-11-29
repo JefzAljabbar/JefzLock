@@ -6,7 +6,7 @@ android {
         applicationId = "com.jefz.lock"; minSdk = 26; targetSdk = 33
         // versionCode naik otomatis di setiap build GitHub supaya bisa update tanpa uninstall
         versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
-        versionName = "2.2"
+        versionName = "2.3"
     }
     signingConfigs {
         create("jefz") {
