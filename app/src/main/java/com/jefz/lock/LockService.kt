@@ -11,6 +11,8 @@ import android.view.WindowManager
 class LockService : Service() {
     private var wl: PowerManager.WakeLock? = null
     private var view: PatternView? = null
+    private var params: WindowManager.LayoutParams? = null
+    private var bright = false
 
     override fun onBind(i: Intent?): IBinder? = null
 
@@ -49,13 +51,23 @@ class LockService : Service() {
             WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY, flags, PixelFormat.OPAQUE)
         lp.screenBrightness = 0.01f
-        (getSystemService(Context.WINDOW_SERVICE) as WindowManager).addView(v, lp)
+        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        // Ketuk dua kali: balik warna + kecerahan maksimum (untuk di bawah matahari), ketuk dua kali lagi untuk kembali redup.
+        bright = false
+        v.onDoubleTap = {
+            bright = !bright
+            v.inverted = bright
+            lp.screenBrightness = if (bright) 1.0f else 0.01f
+            try { wm.updateViewLayout(v, lp) } catch (_: Exception) {}
+        }
+        wm.addView(v, lp)
         view = v
+        params = lp
     }
 
     private fun hideOverlay() {
         view?.let { try { (getSystemService(Context.WINDOW_SERVICE) as WindowManager).removeView(it) } catch (_: Exception) {} }
-        view = null
+        view = null; params = null; bright = false
     }
 
     override fun onDestroy() {

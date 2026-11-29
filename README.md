@@ -6,6 +6,10 @@ Update cukup dipasang di atas versi lama, tanpa uninstall (kecuali dari versi se
 
 ## Riwayat versi
 
+### 2.4
+- Ketuk dua kali saat terkunci: warna dibalik (latar putih) dan kecerahan maksimum, untuk membuka di bawah terik matahari. Ketuk dua kali lagi untuk kembali ke hitam redup. Setelah dibuka dengan pola, tampilan kembali redup di kunci berikutnya.
+- Ketukan biasa (satu titik) tidak lagi dianggap pola salah.
+
 ### 2.3
 - Ikon aplikasi (gembok dengan pola 3x3).
 - Pintasan "Kunci JefzLock" kini muncul di menu Pintasan (Shortcuts) Nova Launcher lewat CREATE_SHORTCUT, juga sebagai pintasan tekan-lama pada ikon JefzLock. Memilih ini langsung mengunci, tanpa membuka app.
